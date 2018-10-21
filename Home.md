@@ -22,7 +22,7 @@ The other things that I assume based on definition of the challenge is:
 * The tree is nearly balanced 
  
 # Discussion
-One of the important decision in solving this challenge is choosing the right data structure for the tree, it's very depend on the usage of that, in this situation we have some challenges.
+One of the important decision in solving this challenge is choosing the right data structure for the tree, it's fairly dependent to the usage of data, in this situation we have some challenges.
 First challenge that affect all other things is changing the parent of a node, by changing parent of a node, height of the node and all children of this node in all level will be changed.
 Second challenge is getting all children of a node quickly.
 Third challenge is getting the height of each node.
