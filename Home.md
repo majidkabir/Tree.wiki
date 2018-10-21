@@ -1,29 +1,29 @@
 # Company Tree Wiki
 Here is a description about implementing this application.
 # Definition
-Based on the definition of this problem, we have a tree structure which each node in the tree has the following info:
+Based on the definition of this problem, we have a tree structure where each node in the tree has the following info:
 * Id
 * Parent node
 * Root node
 * Height 
 
-And we have three basic operation that should present with HTTP API, and they need to answer quickly:
-(I separated it to two APIs because in the definition of the challenge noted 'all children')
+And we have three basic operations that should be served from an HTTP API, and they need to answer quickly:
+(I separated it into two APIs because in the definition of the challenge noted 'all children')
 1. Get children of a node - first level children
 2. Get all children of a node - all children in every level
 3. Change parent of a node
 
-And this data should be persist on a storage.
+And this data should be persisted in a storage.
 
-The other things that I assume based on definition of the challenge is:
-* We have lots of read data
-* We have lots of insert data but lesser than read data
-* We have few change parent
-* The tree is nearly balanced 
+Since the tree models a company structure, I assume that:
+* We have lots of read data requests
+* We have lots of insert requests but less than read data
+* We have few 'change parent' (changing in company structure is not very frequent)
+* The tree is nearly balanced (the growth of the company is mostly at levels rather than the depth)
  
 # Discussion
 One of the important decision in solving this challenge is choosing the right data structure for the tree, it's fairly dependent to the usage of data, in this situation we have some challenges.
-First challenge that affect all other things, is changing the parent of a node, by changing parent of a node, height of the node and all children of this node in all level will be changed.
+First challenge that affects all other things, is changing the parent of a node, by changing the parent of a node, height of the node and all children of this node in all level will be changed.
 Second challenge is getting all children of a node quickly.
 Third challenge is getting the height of each node.
 
@@ -33,10 +33,10 @@ There are different data structure for a tree:
 3. Storing path to root for each node
 4. …    
 
-Each of the above structure is suitable for a specific situation, in this document I explain the pros and cons of each structure in our situation, and whether it can solve our problems or not.     
+Each of the above structure is suitable for a specific situation, in this document, I explain the pros and cons of each structure in our situation, and whether it can solve our problems or not.     
 ## Storing parent of each node
 ### Without storing the height of each node
-In this data structure each node know about his parent
+In this data structure, each node knows about its parent
 #### Pros
 * Changing parent of a node in this structure is very simple by changing the parent property
 * Getting the first level children is simple by one query on parent field
@@ -48,7 +48,7 @@ In this data structure each node know about his parent
 It's not a good choice because of expensive read. (All children, height)
 
 ### With storing the height of each node
-In this data structure each node know about his parent and his height.
+In this data structure, each node knows about its parent and its height.
 #### Pros
 * Getting the parent is very simple
 * Getting the first level children is simple by one query on parent field
@@ -69,10 +69,10 @@ It's completely like storing the parent and just have two difference:
 It does not have any advantage over storing parent.
 
 ## Storing path to root for each node
-In this structure each node know his path from root to his parent.
+In this structure, each node knows its path from the root to its parent.
 #### Pros
-* Getting the first level children is simple by one query on the path field (all nodes that there path are equal to this node path plus this node)
-* Getting all children is simple by one query on path field(all nodes that there path start with this node path plus this node)
+* Getting the first level children is simple by one query on the path field (all nodes that their path are equal to this node path plus this node)
+* Getting all children is simple by one query on path field(all nodes that their path starts with this node path plus this node)
 * Getting height of a node is simple by counting the nodes in the path field
 * Each data node know about his root node (first node in path)
 * Each data node know about his parent node (last node in path)
@@ -85,13 +85,13 @@ Based on my assumption about this challenge, it's a good structure.
 * Reading the data is quick
 * Inserting the data is quick
 * It's good for near balanced trees
-* We don't have a lot of change query 
+* We don't have a lot of change queries 
  
 There are some other structures for storing a tree, for example 'storing first child and right sibling' but they are not suitable for this situation. 
  
 # Implementation
 For implementation of this project I used **Spring Boot** with **PostgreSQL**. 
 **Spring Boot** because it makes it easy to create stand-alone, production-grade Spring-based Applications, that you can run.    
-For database part, first I chose *MongoDB* a no sql database, but I found out that the change parent query in this database is not efficient, and after some research I realized that sql databases like *MySQL* and *PostgreSQL* do this job better. And because of my background I chose **PostgreSQL**.    
-In the implementation of this code, there isn't any challenge but the indexing on the path field of a node which solved by using **BRIN** index for this field, as it's good for the field that the data have redundant prefix value.
+For database part, first I chose *MongoDB* a NoSQL database, but I found out that the change parent query in this database is not efficient, and after some research I realized that sql databases like *MySQL* and *PostgreSQL* do this job better. And because of my background I chose **PostgreSQL**.    
+In the implementation of this code, there isn't any challenge but the indexing on the path field of a node which solved by using **BRIN** index for this field, as it's good for the field where the data has redundant prefix values.
 For scaling we should have some change in the database like changing the structure of path (like storing from parent to root for changing the prefix of the path) and changing the index type of path field.
