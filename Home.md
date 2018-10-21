@@ -92,6 +92,6 @@ There are some other structure for storing a tree for example 'storing first chi
 # Implementation
 For implementation of this project I use **Spring Boot** with **PostgreSQL**. 
 **Spring Boot** because it makes it easy to create stand-alone, production-grade Spring-based Applications that you can run.    
-For database part, first I choose *MongoDB* a no sql database, but change parent query in this database is not efficient, and after some research I found that sql databases like *MySQL* and *PostgreSQL* do this job better. And because of my background I choose **PostgreSQL**.    
+For database part, first I chose *MongoDB* a no sql database, but change parent query in this database is not efficient, and after some research I found that sql databases like *MySQL* and *PostgreSQL* do this job better. And because of my background I chose **PostgreSQL**.    
 In the implementation of this code, there isn't any challenge but the indexing on the path field of a node, I use **BRIN** index for this field, because it's good for the field that the data have redundant prefix value.
 For scaling we should have some change in the database like changing the structure of path (like storing from parent to root for changing the prefix of the path) and changing the index type of path field.
