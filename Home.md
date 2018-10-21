@@ -7,7 +7,7 @@ Based on the definition of this problem, we have a tree structure which each nod
 * Root node
 * Height 
 
-And we have tree basic operation that should present with HTTP API, and they need to answer quickly:
+And we have three basic operation that should present with HTTP API, and they need to answer quickly:
 (because in the definition of the challenge noted 'all children' I separated it to two api)
 1. Get children of a node - first level children
 2. Get all children of a node - all children in every level
