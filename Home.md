@@ -8,7 +8,7 @@ Based on the definition of this problem, we have a tree structure which each nod
 * Height 
 
 And we have three basic operation that should present with HTTP API, and they need to answer quickly:
-(because in the definition of the challenge noted 'all children' I separated it to two api)
+(I separated it to two APIs because in the definition of the challenge noted 'all children')
 1. Get children of a node - first level children
 2. Get all children of a node - all children in every level
 3. Change parent of a node
@@ -23,7 +23,7 @@ The other things that I assume based on definition of the challenge is:
  
 # Discussion
 One of the important decision in solving this challenge is choosing the right data structure for the tree, it's fairly dependent to the usage of data, in this situation we have some challenges.
-First challenge that affect all other things is changing the parent of a node, by changing parent of a node, height of the node and all children of this node in all level will be changed.
+First challenge that affect all other things, is changing the parent of a node, by changing parent of a node, height of the node and all children of this node in all level will be changed.
 Second challenge is getting all children of a node quickly.
 Third challenge is getting the height of each node.
 
@@ -87,11 +87,11 @@ Based on my assumption about this challenge, it's a good structure.
 * It's good for near balanced trees
 * We don't have a lot of change query 
  
-There are some other structure for storing a tree for example 'storing first child and right sibling' but not good for this situation. 
+There are some other structures for storing a tree, for example 'storing first child and right sibling' but they are not suitable for this situation. 
  
 # Implementation
-For implementation of this project I use **Spring Boot** with **PostgreSQL**. 
-**Spring Boot** because it makes it easy to create stand-alone, production-grade Spring-based Applications that you can run.    
-For database part, first I chose *MongoDB* a no sql database, but change parent query in this database is not efficient, and after some research I found that sql databases like *MySQL* and *PostgreSQL* do this job better. And because of my background I chose **PostgreSQL**.    
-In the implementation of this code, there isn't any challenge but the indexing on the path field of a node, I use **BRIN** index for this field, because it's good for the field that the data have redundant prefix value.
+For implementation of this project I used **Spring Boot** with **PostgreSQL**. 
+**Spring Boot** because it makes it easy to create stand-alone, production-grade Spring-based Applications, that you can run.    
+For database part, first I chose *MongoDB* a no sql database, but I found out that the change parent query in this database is not efficient, and after some research I realized that sql databases like *MySQL* and *PostgreSQL* do this job better. And because of my background I chose **PostgreSQL**.    
+In the implementation of this code, there isn't any challenge but the indexing on the path field of a node which solved by using **BRIN** index for this field, as it's good for the field that the data have redundant prefix value.
 For scaling we should have some change in the database like changing the structure of path (like storing from parent to root for changing the prefix of the path) and changing the index type of path field.
