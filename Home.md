@@ -66,7 +66,7 @@ It's completely like storing the parent and just have two difference:
 1. For changing parent of a node we should remove that node from children of current parent node, and add it to children of new parent
 2. Data of all first level children are in the node
 
-It doe's not have any advantage over storing parent.
+It does not have any advantage over storing parent.
 
 ## Storing path to root for each node
 In this structure each node know his path from root to his parent.
